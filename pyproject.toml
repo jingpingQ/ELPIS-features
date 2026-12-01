@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elpis-features"
+version = "0.1.0"
+description = "Extract 716 ELPIS fragment features from cfDNA sequencing data"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2", "pyarrow>=12"]
+
+[project.optional-dependencies]
+bam = ["pysam>=0.22"]
+
+[project.scripts]
+elpis-features = "elpis_features.cli:main"
+
+[tool.setuptools.package-data]
+elpis_features = ["*.cc", "*.R"]
+
+[tool.setuptools.packages.find]
+include = ["elpis_features*"]
